@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كبسة تايم | أكل يحبه قلبك - المنيو والطلب المباشر</title>
+  <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#34444E',
+              dark: '#253139',
+              light: '#475C69',
+              soft: '#EEF2F5'
+            },
+            accent: {
+              DEFAULT: '#C84B31',
+              warm: '#D97706',
+              kraft: '#C69C6D'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          },
+          boxShadow: {
+            'card': '0 8px 24px -6px rgba(52, 68, 78, 0.08), 0 2px 6px -1px rgba(52, 68, 78, 0.04)',
+            'float': '0 -6px 28px -4px rgba(37, 49, 57, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #F7F8FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* إخفاء شريط التمرير في التبويبات الأفقية مع الحفاظ على قابلية التمرير */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* حركة ناعمة لظهور السلة والنافذة */
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28">
+
+  <!-- الهيدر العلوي بتصميم يعكس هوية كبسة تايم -->
+  <header class="bg-brand text-white relative overflow-hidden border-b border-white/10">
+    <!-- لمسة زخرفية خفيفة في الخلفية -->
+    <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-accent/10 pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-7 relative z-10">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5">
+        <!-- اللوغو + الاسم + الشعار اللفظي -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-right gap-4">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-brand-dark border-2 border-white/20 shadow-lg overflow-hidden flex items-center justify-center shrink-0">
+            <img
+              id="brandLogoImg"
+              src="logo.jpg"
+              alt="شعار كبسة تايم"
+              class="w-full h-full object-cover"
+              onerror="handleLogoError(this)"
+            />
+            <!-- بديل أنيق في حال عدم وجود ملف logo.jpg بعد -->
+            <div id="brandLogoFallback" class="hidden flex-col items-center justify-center p-2 text-center select-none">
+              <span class="text-xl font-black tracking-tight text-white leading-tight">كبسة تايم</span>
+              <span class="text-[11px] font-semibold text-amber-300 mt-0.5">KABSA TIME</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-semibold text-amber-200 mb-2">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <span>منيو إلكتروني مباشر عبر واتساب</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">كبسة تايم</h1>
+            <p class="text-base sm:text-lg font-bold text-amber-300 mt-0.5">أكل يحبه قلبك</p>
+            <p class="text-xs sm:text-sm text-slate-200/90 mt-1.5 max-w-md">
+              اطلب وجبتك أو عرضك المفضل بخطوات سريعة، ويصلك التثبيت فورًا عبر واتساب.
+            </p>
+          </div>
+        </div>
+
+        <!-- معلومات الدوام والتوصيل والدفع -->
+        <div class="w-full sm:w-auto grid grid-cols-1 gap-2 text-xs sm:text-sm bg-brand-dark/70 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-amber-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            </span>
+            <div>
+              <span class="text-slate-300 text-xs block">أوقات الدوام</span>
+              <span class="font-bold text-white">من 10:00 ص إلى 12:00 ص</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-amber-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>
+            </span>
+            <div>
+              <span class="text-slate-300 text-xs block">التوصيل</span>
+              <span class="font-bold text-amber-200">التوصيل: يُحدد حسب المنطقة</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 text-emerald-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
+            <div>
+              <span class="text-slate-300 text-xs block">طريقة الدفع</span>
+              <span class="font-bold text-emerald-300">الدفع: عند الاستلام</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تنبيه واضح: تثبيت الطلب فور وصول رسالة الواتساب -->
+      <div class="mt-5 bg-white text-brand rounded-2xl px-4 py-3 shadow-md flex items-start sm:items-center gap-3 border-r-4 border-accent">
+        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <p class="text-xs sm:text-sm font-bold leading-relaxed">
+          ملاحظة مهمة: <span class="font-semibold text-slate-700">يتم تثبيت طلبك وتجهيزه فور وصول رسالة الطلب إلى واتساب المطعم، والتوصيل يُحدد حسب منطقتك والدفع عند الاستلام.</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التبويبات الثابت لتصفية الأقسام -->
+  <nav id="categoryNav" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="أقسام المنيو">
+      <!-- يتم توليد الأزرار برمجياً عبر JS -->
+    </div>
+  </nav>
+
+  <!-- المحتوى الرئيسي للمنيو -->
+  <main id="menuContainer" class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 flex-1 space-y-10">
+    <!-- يتم توليد الأقسام والبطاقات برمجياً عبر JS -->
+  </main>
+
+  <!-- تذييل بسيط مع أداة اختبار سريعة لرسالة واتساب -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="text-center sm:text-right">
+      <span class="font-bold text-brand">كبسة تايم</span> — أكل يحبه قلبك | الدفع عند الاستلام | التوصيل يُحدد حسب المنطقة
+    </div>
+    <button
+      type="button"
+      onclick="openMessagePreviewModal()"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand text-brand font-semibold transition cursor-pointer"
+    >
+      <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>معاينة صيغة رسالة الواتساب</span>
+    </button>
+  </footer>
+
+  <!-- شريط السلة العائم في الأسفل (مرتب وبدون أي تداخل على شاشات الموبايل) -->
+  <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 p-2.5 sm:p-4 pointer-events-none">
+    <div class="max-w-5xl mx-auto pointer-events-auto">
+      <div class="bg-brand text-white rounded-2xl shadow-float p-3 sm:px-5 sm:py-3.5 border border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <!-- الصف العلوي على الموبايل: أيقونة السلة + المجموع + زر إفراغ واضح ومستقل -->
+        <div class="flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-accent text-white text-[11px] font-extrabold flex items-center justify-center shadow">
+                0
+              </span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-[11px] sm:text-xs text-slate-300">المجموع:</span>
+                <span id="floatingSubtotal" class="text-sm sm:text-lg font-black text-amber-300">0 د.ع</span>
+              </div>
+              <p class="text-[10px] sm:text-[11px] text-slate-200/85 truncate">
+                الدفع عند الاستلام • التوصيل حسب المنطقة
+              </p>
+            </div>
+          </div>
+
+          <!-- زر إفراغ السلة واضح ومفصول تمامًا على الموبايل والديسكتوب -->
+          <button
+            type="button"
+            id="clearCartQuickBtn"
+            onclick="clearCart()"
+            class="hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/35 text-xs font-extrabold text-red-100 transition cursor-pointer"
+            title="إفراغ السلة"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            <span>إفراغ السلة</span>
+          </button>
+        </div>
+
+        <!-- زر عرض السلة وإتمام الطلب -->
+        <button
+          type="button"
+          id="openCartDrawerBtn"
+          onclick="openCartDrawer()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-accent hover:bg-[#b23f27] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer shrink-0"
+        >
+          <span>عرض السلة وإتمام الطلب</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة / درج السلة وإتمام الطلب عبر واتساب -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden justify-end" onclick="handleOverlayClick(event, 'cartDrawerOverlay', closeCartDrawer)">
+    <div id="cartDrawerPanel" class="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl animate-slide-up overflow-hidden">
+      <!-- رأس السلة -->
+      <div class="bg-brand text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          <div>
+            <h2 class="text-lg font-extrabold">سلة طلبات كبسة تايم</h2>
+            <p class="text-[11px] text-slate-200">يتم التثبيت فور وصول رسالتك إلى واتساب</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer"
+          aria-label="إغلاق السلة"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- محتوى السلة القابل للتمرير -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- قائمة الأصناف في السلة -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-extrabold text-brand">الأصناف المختارة</h3>
+            <button
+              type="button"
+              id="drawerClearBtn"
+              onclick="clearCart()"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-extrabold text-red-700 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              <span>إفراغ السلة بالكامل</span>
+            </button>
+          </div>
+
+          <div id="cartItemsContainer" class="space-y-2.5">
+            <!-- يتم توليد عناصر السلة عبر JS -->
+          </div>
+        </div>
+
+        <!-- ملخص الحساب -->
+        <div id="cartSummaryBox" class="bg-brand-soft rounded-2xl p-4 border border-slate-200/80 space-y-2 hidden">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600 font-semibold">مجموع الوجبات والعروض:</span>
+            <span id="drawerSubtotal" class="font-black text-brand text-base">0 د.ع</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-600">
+            <span>كلفة التوصيل:</span>
+            <span class="font-bold text-amber-700">التوصيل: يُحدد حسب المنطقة</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-600 pt-1 border-t border-slate-200">
+            <span>طريقة الدفع:</span>
+            <span class="font-bold text-emerald-700">الدفع: عند الاستلام</span>
+          </div>
+        </div>
+
+        <!-- نموذج بيانات الزبون لتثبيت الطلب -->
+        <form id="checkoutForm" onsubmit="handleWhatsappCheckout(event)" class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3.5 shadow-2xs" novalidate>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm font-extrabold text-brand">معلومات التوصيل وتثبيت الطلب</h3>
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+              تثبيت فوري عبر واتساب
+            </span>
+          </div>
+
+          <!-- الاسم (اختياري) -->
+          <div>
+            <label for="customerName" class="block text-xs font-bold text-slate-700 mb-1">
+              الاسم <span class="text-slate-400 font-normal">(اختياري)</span>
+            </label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="مثال: أحمد علي"
+              class="w-full rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15 px-3.5 py-2.5 text-sm outline-none transition"
+            />
+          </div>
+
+          <!-- رقم الهاتف (إجباري) -->
+          <div>
+            <label for="customerPhone" class="block text-xs font-bold text-slate-700 mb-1">
+              رقم الهاتف <span class="text-accent">*</span>
+            </label>
+            <input
+              type="tel"
+              id="customerPhone"
+              inputmode="tel"
+              placeholder="مثال: 07801234567"
+              class="w-full rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15 px-3.5 py-2.5 text-sm outline-none transition"
+            />
+            <p id="phoneError" class="text-[11px] text-accent font-bold mt-1 hidden"></p>
+          </div>
+
+          <!-- المنطقة (إجباري) -->
+          <div>
+            <label for="customerArea" class="block text-xs font-bold text-slate-700 mb-1">
+              المنطقة <span class="text-accent">*</span>
+            </label>
+            <input
+              type="text"
+              id="customerArea"
+              placeholder="مثال: حي العسكري / المركز / الإسكان"
+              class="w-full rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15 px-3.5 py-2.5 text-sm outline-none transition"
+            />
+            <p id="areaError" class="text-[11px] text-accent font-bold mt-1 hidden"></p>
+          </div>
+
+          <!-- أقرب نقطة دالة (إجباري) -->
+          <div>
+            <label for="customerLandmark" class="block text-xs font-bold text-slate-700 mb-1">
+              أقرب نقطة دالة <span class="text-accent">*</span>
+            </label>
+            <input
+              type="text"
+              id="customerLandmark"
+              placeholder="مثال: قرب جامع / صيدلية / مدرسة / فرع كذا"
+              class="w-full rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15 px-3.5 py-2.5 text-sm outline-none transition"
+            />
+            <p id="landmarkError" class="text-[11px] text-accent font-bold mt-1 hidden"></p>
+          </div>
+
+          <!-- ملاحظات إضافية (اختياري) -->
+          <div>
+            <label for="customerNotes" class="block text-xs font-bold text-slate-700 mb-1">
+              ملاحظات إضافية <span class="text-slate-400 font-normal">(اختياري)</span>
+            </label>
+            <textarea
+              id="customerNotes"
+              rows="2"
+              placeholder="مثال: بدون بصل، حار، زيادة حامض..."
+              class="w-full rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15 px-3.5 py-2 text-sm outline-none transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- رسالة تنبيه داخل النموذج عند وجود نقص -->
+          <div id="formGeneralAlert" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-bold text-red-700"></div>
+
+          <!-- زر إرسال الطلب عبر واتساب -->
+          <button
+            type="submit"
+            id="submitWhatsappBtn"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99] text-white font-black text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>تثبيت الطلب عبر واتساب</span>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-500 leading-relaxed">
+            بالضغط على الزر سيتم فتح واتساب برسالة جاهزة ومرتبة. <strong class="text-brand">يُعد الطلب مثبتًا فور وصول الرسالة إلى واتساب المطعم.</strong>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة صيغة رسالة الواتساب -->
+  <div id="previewModalOverlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs hidden items-center justify-center p-4" onclick="handleOverlayClick(event, 'previewModalOverlay', closeMessagePreviewModal)">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden animate-slide-up">
+      <div class="bg-brand text-white px-4 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-extrabold">معاينة رسالة الواتساب للمطعم</h3>
+        <button
+          type="button"
+          onclick="closeMessagePreviewModal()"
+          class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-slate-600">
+          هذا هو شكل الرسالة التي ستصل إلى واتساب التوصيل (<span dir="ltr" class="font-mono font-bold text-brand">+9647806608821</span>) عند إرسال الطلب:
+        </p>
+        <pre id="whatsappPreviewText" class="bg-[#EFEAE2] text-slate-900 rounded-xl p-3.5 text-xs leading-relaxed whitespace-pre-wrap font-cairo border border-slate-200 max-h-72 overflow-y-auto"></pre>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onclick="copyPreviewMessage()"
+            id="copyPreviewBtn"
+            class="px-3.5 py-2 rounded-xl bg-brand-soft hover:bg-slate-200 text-brand text-xs font-bold transition cursor-pointer"
+          >
+            نسخ الرسالة
+          </button>
+          <button
+            type="button"
+            onclick="closeMessagePreviewModal()"
+            class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold transition cursor-pointer"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار خفيف في أعلى الشاشة (Toast) -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+    <div id="toastContent" class="bg-brand text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-white/15">
+      <span id="toastIcon">✓</span>
+      <span id="toastMessage">تمت الإضافة إلى السلة</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // إعدادات مطعم كبسة تايم وبيانات المنيو الكاملة
+    // =========================================================================
+    const RESTAURANT_CONFIG = {
+      name: 'كبسة تايم',
+      tagline: 'أكل يحبه قلبك',
+      whatsappNumber: '9647806608821',
+      hours: 'من 10:00 ص إلى 12:00 ص',
+      deliveryNote: 'التوصيل: يُحدد حسب المنطقة',
+      paymentMethod: 'الدفع: عند الاستلام'
+    };
+
+    const CATEGORIES = [
+      { id: 'الكل', label: 'الكل' },
+      { id: 'العروض', label: 'العروض' },
+      { id: 'الوجبات', label: 'الوجبات' },
+      { id: 'المقبلات', label: 'المقبلات' },
+      { id: 'الصوصات والإضافات', label: 'الصوصات والإضافات' },
+      { id: 'المشروبات', label: 'المشروبات' }
+    ];
+
+    /**
+     * أيقونات SVG هندسية نظيفة وأنيقة لكل قسم
+     */
+    function getCategorySvgIcon(categoryId, sizeClass = 'w-4 h-4') {
+      const icons = {
+        'الكل': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        'العروض': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        'الوجبات': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18"/><path d="M5 14a7 7 0 0 1 14 0"/><path d="M12 5v2"/><path d="M4 18h16"/></svg>`,
+        'المقبلات': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1v.5a7.5 7.5 0 0 1-15 0V12a1 1 0 0 1 1-1z"/><path d="M8 20h8"/></svg>`,
+        'الصوصات والإضافات': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+        'المشروبات': `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M5 8h14"/><path d="M12 8V3l3-1"/></svg>`
+      };
+      return icons[categoryId] || icons['الكل'];
+    }
+
+    // ملاحظة: الأصناف غير المتوفرة حاليًا (تبوسي، وجبة تبوسي، لبن) مستبعدة تمامًا.
+    // يمكنك تعديل أسعار قسم "الصوصات والإضافات" بسهولة من هنا في أي وقت.
+    const MENU_ITEMS = [
+      // 1. العروض
+      {
+        id: 'offer-winter',
+        category: 'العروض',
+        name: 'عرض الشتاء',
+        price: 10000,
+        oldPrice: 14000,
+        badge: 'عرض مميز',
+        includes: [
+          '1 × كبسة دجاج إكسبريس',
+          '2 × لفة مندويش',
+          '2 × ببسي'
+        ],
+        visualType: 'winter-offer'
+      },
+      {
+        id: 'offer-full-chicken',
+        category: 'العروض',
+        name: 'عرض الدجاجة الكاملة',
+        price: 13250,
+        oldPrice: 16000,
+        badge: 'توفير خاص',
+        includes: [
+          '1 × كبسة دجاج كاملة بسعر مخفض'
+        ],
+        visualType: 'full-offer'
+      },
+
+      // 2. الوجبات (مع المرفقات الدقيقة لكل وجبة)
+      {
+        id: 'meal-full-kabsa',
+        category: 'الوجبات',
+        name: 'كبسة دجاج كاملة',
+        price: 16000,
+        description: 'كبسة دجاج كاملة متبلة بتوليفة كبسة تايم مع رز نثري شهي.',
+        accompaniments: [
+          '2 دقوس',
+          '1 ثومية',
+          '1 ليمون',
+          '3 كاسات زبادي'
+        ]
+      },
+      {
+        id: 'meal-half-kabsa',
+        category: 'الوجبات',
+        name: 'كبسة نص دجاج',
+        price: 10000,
+        description: 'نصف دجاجة كبسة مع رز متبل غني بالنكهات الشرقية.',
+        accompaniments: [
+          '1 دقوس',
+          '1 ثومية',
+          '1 ليمون',
+          '2 كاسة زبادي'
+        ]
+      },
+      {
+        id: 'meal-express-kabsa',
+        category: 'الوجبات',
+        name: 'كبسة دجاج إكسبريس',
+        price: 6000,
+        description: 'حصة كبسة دجاج سريعة ومشبعة بطعم مميز.',
+        accompaniments: [
+          'صوص الإكسبريس',
+          '1 دقوس'
+        ]
+      },
+      {
+        id: 'meal-mandoish-wrap',
+        category: 'الوجبات',
+        name: 'لفة مندويش',
+        price: 3500,
+        description: 'لفة مندويش طازجة محضرة بعناية ومحمصة.'
+      },
+      {
+        id: 'meal-mandoish-combo',
+        category: 'الوجبات',
+        name: 'وجبة مندويش',
+        price: 5500,
+        description: 'وجبة مندويش متكاملة مناسبة لعشاق الطعم السريع.',
+        accompaniments: [
+          '1 ببسي'
+        ]
+      },
+      {
+        id: 'meal-mini-time',
+        category: 'الوجبات',
+        name: 'ميني تايم',
+        price: 5000,
+        description: 'خيار ميني عملي ولذيذ من كبسة تايم.'
+      },
+
+      // 3. المقبلات
+      {
+        id: 'app-hummus',
+        category: 'المقبلات',
+        name: 'حمص',
+        price: 2000,
+        description: 'حمص كريمي ناعم جاهز للتقديم.'
+      },
+      {
+        id: 'app-tabbouleh',
+        category: 'المقبلات',
+        name: 'تبولة',
+        price: 2000,
+        description: 'تبولة طازجة ومنعشة.'
+      },
+      {
+        id: 'app-bithinjania',
+        category: 'المقبلات',
+        name: 'بيذنجانية',
+        price: 2000,
+        description: 'بيذنجانية عراقية غنية بالخضار والتتبيلة.'
+      },
+      {
+        id: 'app-romania',
+        category: 'المقبلات',
+        name: 'رمانية',
+        price: 2000,
+        description: 'رمانية شهية بحموضة وحلاوة متوازنة.'
+      },
+      {
+        id: 'app-mutabbal',
+        category: 'المقبلات',
+        name: 'متبل',
+        price: 2000,
+        description: 'متبل باذنجان مدخن بلمسة كريمية.'
+      },
+      {
+        id: 'app-jajik',
+        category: 'المقبلات',
+        name: 'جاجيك',
+        price: 2000,
+        description: 'جاجيك بارد ومنعش يرافق الكبسة والوجبات.'
+      },
+      {
+        id: 'app-beetroot',
+        category: 'المقبلات',
+        name: 'سلطة شوندر',
+        price: 2000,
+        description: 'مكعبات شوندر طازجة ولذيذة.'
+      },
+      {
+        id: 'app-fries-plate',
+        category: 'المقبلات',
+        name: 'صحن بطاطا',
+        price: 2000,
+        description: 'صحن بطاطا مقلية ذهبية ومقرمشة.'
+      },
+
+      // 4. الصوصات والإضافات
+      {
+        id: 'sauce-daqoos',
+        category: 'الصوصات والإضافات',
+        name: 'دقوس',
+        price: 500,
+        description: 'صوص دقوس حار محضر على الطريقة الخاصة للكبسة.'
+      },
+      {
+        id: 'sauce-garlic',
+        category: 'الصوصات والإضافات',
+        name: 'ثومية',
+        price: 500,
+        description: 'كريم ثومية ناعم وغني.'
+      },
+      {
+        id: 'sauce-lemon',
+        category: 'الصوصات والإضافات',
+        name: 'ليمون',
+        price: 500,
+        description: 'شرائح ليمون طازجة لإضافة نكهة منعشة.'
+      },
+      {
+        id: 'sauce-express',
+        category: 'الصوصات والإضافات',
+        name: 'صوص الإكسبريس',
+        price: 500,
+        description: 'الصوص الخاص المميز لوجبات الإكسبريس.'
+      },
+      {
+        id: 'addon-crispy-onion',
+        category: 'الصوصات والإضافات',
+        name: 'بصل مقرمش',
+        price: 500,
+        description: 'إضافة بصل مقرمش ذهبي يزيّن طبق الكبسة.'
+      },
+      {
+        id: 'addon-crispy-potato',
+        category: 'الصوصات والإضافات',
+        name: 'بطاطا مقرمشة',
+        price: 1500,
+        description: 'إضافة بطاطا مقرمشة شهية بجانب وجبتك.'
+      },
+
+      // 5. المشروبات
+      {
+        id: 'drink-pepsi',
+        category: 'المشروبات',
+        name: 'ببسي',
+        price: 500,
+        description: 'مشروب غازي بارد ومنعش.'
+      }
+    ];
+
+    // حالة التطبيق
+    let activeCategory = 'الكل';
+    let cart = {}; // { [itemId]: quantity }
+    let toastTimeout = null;
+
+    // =========================================================================
+    // دوال التنسيق والمساعدة
+    // =========================================================================
+
+    /**
+     * تنسيق الأرقام بالدينار العراقي مع الفواصل مثل 16,000 د.ع
+     */
+    function formatIQD(amount) {
+      const numeric = Number(amount) || 0;
+      return `${numeric.toLocaleString('en-US')} د.ع`;
+    }
+
+    /**
+     * معالجة عدم وجود ملف logo.jpg محليًا بعد دون كسر الشكل
+     */
+    function handleLogoError(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('brandLogoFallback');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    /**
+     * إظهار رسالة تنبيه سريعة (Toast)
+     */
+    function showToast(message, icon = '✓') {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      const iconEl = document.getElementById('toastIcon');
+      if (!banner || !msgEl || !iconEl) return;
+
+      msgEl.textContent = message;
+      iconEl.textContent = icon;
+
+      banner.classList.remove('opacity-0', '-translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-3');
+      }, 2200);
+    }
+
+    /**
+     * البحث عن عنصر من المنيو بواسطة المعرف
+     */
+    function getMenuItemById(id) {
+      return MENU_ITEMS.find((item) => item.id === id);
+    }
+
+    // =========================================================================
+    // بناء التبويبات وبطاقات المنيو
+    // =========================================================================
+
+    function renderCategoryTabs() {
+      const nav = document.querySelector('#categoryNav > div');
+      if (!nav) return;
+
+      nav.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+              isActive
+                ? 'bg-brand text-white shadow-md'
+                : 'bg-brand-soft text-brand hover:bg-slate-200/80'
+            }"
+          >
+            ${getCategorySvgIcon(cat.id, 'w-4 h-4 shrink-0')}
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      renderCategoryTabs();
+      renderMenu();
+      const nav = document.getElementById('categoryNav');
+      if (nav && window.scrollY > nav.offsetTop) {
+        nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * تصميم بطاقات نظيف وعصري بدون أي ملصقات أو إيموجي عشوائي، مع إبراز مرفقات الوجبات والعروض
+     */
+    function renderItemVisual(item) {
+      if (item.category === 'العروض') {
+        const isWinter = item.visualType === 'winter-offer';
+        return `
+          <div class="relative rounded-xl p-3.5 mb-3.5 overflow-hidden border ${
+            isWinter
+              ? 'bg-gradient-to-br from-brand via-brand-dark to-[#1b242a] text-white border-brand-light/30'
+              : 'bg-gradient-to-br from-[#2d3b44] to-brand text-white border-amber-400/30'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                isWinter ? 'bg-accent text-white' : 'bg-amber-400 text-brand-dark'
+              }">
+                <span>${item.badge}</span>
+              </span>
+              ${
+                item.oldPrice
+                  ? `<span class="text-[11px] font-bold bg-white/10 text-amber-200 px-2 py-0.5 rounded-lg">وفّر ${formatIQD(item.oldPrice - item.price)}</span>`
+                  : ''
+              }
+            </div>
+            <p class="text-xs font-bold text-slate-100 mb-1.5">محتويات العرض:</p>
+            <ul class="space-y-1 text-xs text-amber-100">
+              ${item.includes.map((inc) => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span><span>${inc}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      const accompanimentsHtml =
+        item.accompaniments && item.accompaniments.length > 0
+          ? `
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100">
+              <span class="block text-[11px] font-extrabold text-brand mb-1.5">يُقدّم مع الوجبة:</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.accompaniments
+                  .map(
+                    (acc) => `
+                  <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-brand-soft border border-slate-200/80 px-2.5 py-1 rounded-lg">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                    <span>${acc}</span>
+                  </span>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+      return `
+        <div class="mb-3.5">
+          <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${item.description}</p>
+          ${accompanimentsHtml}
+        </div>
+      `;
+    }
+
+    /**
+     * أزرار الإضافة أو التحكم بالكمية داخل بطاقة الصنف
+     */
+    function renderItemActionControl(item) {
+      const qty = cart[item.id] || 0;
+      if (qty === 0) {
+        return `
+          <button
+            type="button"
+            onclick="addToCart('${item.id}')"
+            class="w-full py-2.5 px-4 rounded-xl bg-brand hover:bg-brand-dark active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer"
+          >
+            <span>+</span>
+            <span>إضافة إلى السلة</span>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="flex items-center justify-between bg-brand-soft border border-brand/20 rounded-xl p-1">
+          <button
+            type="button"
+            onclick="updateQuantity('${item.id}', -1)"
+            class="w-9 h-9 rounded-lg bg-white hover:bg-slate-100 text-brand font-black text-base flex items-center justify-center shadow-2xs transition cursor-pointer"
+            aria-label="تقليل كمية ${item.name}"
+          >
+            −
+          </button>
+          <div class="text-center px-2">
+            <span class="text-sm font-black text-brand block leading-none">${qty}</span>
+            <span class="text-[10px] text-slate-500 font-semibold">في السلة</span>
+          </div>
+          <button
+            type="button"
+            onclick="updateQuantity('${item.id}', 1)"
+            class="w-9 h-9 rounded-lg bg-brand hover:bg-brand-dark text-white font-black text-base flex items-center justify-center shadow-2xs transition cursor-pointer"
+            aria-label="زيادة كمية ${item.name}"
+          >
+            +
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      if (!container) return;
+
+      const sectionsToRender =
+        activeCategory === 'الكل'
+          ? CATEGORIES.filter((c) => c.id !== 'الكل')
+          : CATEGORIES.filter((c) => c.id === activeCategory);
+
+      container.innerHTML = sectionsToRender
+        .map((section) => {
+          const items = MENU_ITEMS.filter((item) => item.category === section.id);
+          return `
+            <section aria-labelledby="heading-${section.id}" class="space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-xs">
+                    ${getCategorySvgIcon(section.id, 'w-5 h-5')}
+                  </span>
+                  <div>
+                    <h2 id="heading-${section.id}" class="text-xl sm:text-2xl font-black text-brand">${section.label}</h2>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-500 bg-white border border-slate-200 px-3 py-1 rounded-full">
+                  ${items.length} أصناف
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${items
+                  .map(
+                    (item) => `
+                  <article class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex flex-col justify-between hover:border-brand/30 transition">
+                    <div>
+                      <div class="flex items-start justify-between gap-3 mb-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.name}</h3>
+                        <div class="text-left shrink-0 bg-brand-soft/70 px-2.5 py-1 rounded-xl border border-slate-200/60">
+                          ${
+                            item.oldPrice
+                              ? `<span class="block text-[11px] font-bold text-slate-400 line-through">${formatIQD(item.oldPrice)}</span>`
+                              : ''
+                          }
+                          <span class="inline-block text-sm sm:text-base font-black ${
+                            item.oldPrice ? 'text-accent' : 'text-brand'
+                          }">${formatIQD(item.price)}</span>
+                        </div>
+                      </div>
+
+                      ${renderItemVisual(item)}
+                    </div>
+
+                    <div class="pt-1">
+                      ${renderItemActionControl(item)}
+                    </div>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // إدارة سلة الطلبات
+    // =========================================================================
+
+    function addToCart(itemId) {
+      const item = getMenuItemById(itemId);
+      if (!item) return;
+      cart[itemId] = (cart[itemId] || 0) + 1;
+      syncAllUI();
+      showToast(`تمت إضافة "${item.name}" إلى السلة`);
+    }
+
+    function updateQuantity(itemId, delta) {
+      const item = getMenuItemById(itemId);
+      if (!item) return;
+      const nextQty = (cart[itemId] || 0) + delta;
+      if (nextQty <= 0) {
+        delete cart[itemId];
+        showToast(`تمت إزالة "${item.name}" من السلة`, '🗑️');
+      } else {
+        cart[itemId] = nextQty;
+      }
+      syncAllUI();
+    }
+
+    function removeFromCart(itemId) {
+      const item = getMenuItemById(itemId);
+      if (!cart[itemId]) return;
+      delete cart[itemId];
+      syncAllUI();
+      if (item) showToast(`تمت إزالة "${item.name}" من السلة`, '🗑️');
+    }
+
+    function clearCart() {
+      if (Object.keys(cart).length === 0) return;
+      cart = {};
+      syncAllUI();
+      showToast('تم إفراغ السلة', '🧹');
+    }
+
+    function getCartSummary() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const detailedItems = [];
+
+      for (const [itemId, qty] of Object.entries(cart)) {
+        const item = getMenuItemById(itemId);
+        if (item && qty > 0) {
+          const lineTotal = item.price * qty;
+          totalCount += qty;
+          subtotal += lineTotal;
+          detailedItems.push({ item, qty, lineTotal });
+        }
+      }
+
+      return { totalCount, subtotal, detailedItems };
+    }
+
+    function renderCartDrawer() {
+      const { totalCount, subtotal, detailedItems } = getCartSummary();
+      const listEl = document.getElementById('cartItemsContainer');
+      const summaryBox = document.getElementById('cartSummaryBox');
+      const drawerSubtotal = document.getElementById('drawerSubtotal');
+      const drawerClearBtn = document.getElementById('drawerClearBtn');
+
+      if (!listEl) return;
+
+      if (detailedItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-center space-y-2">
+            <div class="w-11 h-11 rounded-2xl bg-brand-soft text-brand mx-auto flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <p class="text-sm font-bold text-slate-700">السلة فارغة حاليًا</p>
+            <p class="text-xs text-slate-500">اختر وجباتك أو عروضك من المنيو للبدء بتجهيز طلبك.</p>
+          </div>
+        `;
+        if (summaryBox) summaryBox.classList.add('hidden');
+        if (drawerClearBtn) drawerClearBtn.classList.add('hidden');
+        return;
+      }
+
+      if (summaryBox) summaryBox.classList.remove('hidden');
+      if (drawerClearBtn) {
+        drawerClearBtn.classList.remove('hidden');
+        drawerClearBtn.classList.add('inline-flex');
+      }
+      if (drawerSubtotal) drawerSubtotal.textContent = formatIQD(subtotal);
+
+      listEl.innerHTML = detailedItems
+        .map(
+          ({ item, qty, lineTotal }) => `
+        <div class="flex items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+          <div class="min-w-0 flex-1">
+            <h4 class="text-sm font-extrabold text-slate-900 truncate">${item.name}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">
+              سعر الوحدة: ${formatIQD(item.price)} • <span class="font-bold text-brand">${formatIQD(lineTotal)}</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="updateQuantity('${item.id}', -1)"
+              class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-brand font-black text-sm flex items-center justify-center cursor-pointer"
+              aria-label="تقليل ${item.name}"
+            >
+              −
+            </button>
+            <span class="w-6 text-center text-xs font-black text-brand">${qty}</span>
+            <button
+              type="button"
+              onclick="updateQuantity('${item.id}', 1)"
+              class="w-7 h-7 rounded-lg bg-brand hover:bg-brand-dark text-white font-black text-sm flex items-center justify-center cursor-pointer"
+              aria-label="زيادة ${item.name}"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onclick="removeFromCart('${item.id}')"
+              class="w-7 h-7 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-center mr-0.5 cursor-pointer"
+              title="حذف الصنف"
+              aria-label="حذف ${item.name}"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function syncFloatingCartBar() {
+      const { totalCount, subtotal } = getCartSummary();
+      const badge = document.getElementById('cartCountBadge');
+      const subEl = document.getElementById('floatingSubtotal');
+      const quickClear = document.getElementById('clearCartQuickBtn');
+
+      if (badge) badge.textContent = totalCount;
+      if (subEl) subEl.textContent = formatIQD(subtotal);
+      if (quickClear) {
+        if (totalCount > 0) {
+          quickClear.classList.remove('hidden');
+          quickClear.classList.add('inline-flex');
+        } else {
+          quickClear.classList.add('hidden');
+          quickClear.classList.remove('inline-flex');
+        }
+      }
+    }
+
+    function syncAllUI() {
+      renderMenu();
+      renderCartDrawer();
+      syncFloatingCartBar();
+    }
+
+    // =========================================================================
+    // فتح وإغلاق النوافذ
+    // =========================================================================
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const overlay = document.getElementById('cartDrawerOverlay');
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleOverlayClick(event, overlayId, closeFn) {
+      if (event.target && event.target.id === overlayId) {
+        closeFn();
+      }
+    }
+
+    // =========================================================================
+    // التحقق من الحقول وتنسيق رسالة الواتساب وإرسالها
+    // =========================================================================
+
+    function clearFormErrors() {
+      ['phoneError', 'areaError', 'landmarkError', 'formGeneralAlert'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      });
+      ['customerPhone', 'customerArea', 'customerLandmark'].forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) input.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+      });
+    }
+
+    function setFieldError(inputId, errorId, message) {
+      const input = document.getElementById(inputId);
+      const err = document.getElementById(errorId);
+      if (input) input.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+      if (err) {
+        err.textContent = message;
+        err.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * بناء نص رسالة الواتساب بشكل مرتب مع الخطوط الفاصلة والأيقونات الواضحة
+     */
+    function buildWhatsappMessage({ name = '', phone = '', area = '', landmark = '', notes = '' } = {}) {
+      const { subtotal, detailedItems } = getCartSummary();
+      const divider = '━━━━━━━━━━━━━━━━';
+
+      const itemsLines =
+        detailedItems.length > 0
+          ? detailedItems
+              .map(({ item, qty, lineTotal }) => `• ${qty} × ${item.name} — ${formatIQD(lineTotal)}`)
+              .join('\n')
+          : '• (لم يتم اختيار وجبات بعد)';
+
+      const cleanName = name.trim() || 'غير مذكور';
+      const cleanPhone = phone.trim() || 'غير مذكور';
+      const cleanArea = area.trim() || 'غير مذكورة';
+      const cleanLandmark = landmark.trim() || 'غير مذكورة';
+      const cleanNotes = notes.trim();
+
+      const customerLines = [
+        `*👤 الاسم:* ${cleanName}`,
+        `*📞 رقم الهاتف:* ${cleanPhone}`,
+        `*📍 المنطقة:* ${cleanArea}`,
+        `*📌 أقرب نقطة دالة:* ${cleanLandmark}`
+      ];
+
+      if (cleanNotes) {
+        customerLines.push(`*📝 ملاحظات إضافية:* ${cleanNotes}`);
+      }
+
+      return [
+        `*🍽️ طلب جديد — ${RESTAURANT_CONFIG.name}*`,
+        `${RESTAURANT_CONFIG.tagline}`,
+        divider,
+        `*📋 تفاصيل الطلب:*`,
+        itemsLines,
+        divider,
+        `*💰 المجموع الفرعي:* ${formatIQD(subtotal)}`,
+        `*🛵 التوصيل:* يُحدد حسب المنطقة`,
+        `*💵 طريقة الدفع:* عند الاستلام`,
+        divider,
+        ...customerLines,
+        divider,
+        `*✅ حالة الطلب:* يُثبت فور وصول هذه الرسالة إلى واتساب المطعم.`
+      ].join('\n');
+    }
+
+    function handleWhatsappCheckout(event) {
+      event.preventDefault();
+      clearFormErrors();
+
+      const { detailedItems } = getCartSummary();
+      const generalAlert = document.getElementById('formGeneralAlert');
+
+      if (detailedItems.length === 0) {
+        if (generalAlert) {
+          generalAlert.textContent = 'السلة فارغة! يرجى إضافة وجبة أو عرض واحد على الأقل قبل تثبيت الطلب.';
+          generalAlert.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const nameVal = document.getElementById('customerName')?.value || '';
+      const phoneVal = document.getElementById('customerPhone')?.value || '';
+      const areaVal = document.getElementById('customerArea')?.value || '';
+      const landmarkVal = document.getElementById('customerLandmark')?.value || '';
+      const notesVal = document.getElementById('customerNotes')?.value || '';
+
+      let hasError = false;
+      let firstInvalidInput = null;
+
+      // التحقق من رقم الهاتف (إجباري + أرقام كافية)
+      const digitsOnly = phoneVal.replace(/\D/g, '');
+      if (!phoneVal.trim()) {
+        setFieldError('customerPhone', 'phoneError', 'يرجى إدخال رقم الهاتف لتأكيد الطلب معك.');
+        hasError = true;
+        if (!firstInvalidInput) firstInvalidInput = document.getElementById('customerPhone');
+      } else if (digitsOnly.length < 9) {
+        setFieldError('customerPhone', 'phoneError', 'يرجى إدخال رقم هاتف صحيح (مثال: 07801234567).');
+        hasError = true;
+        if (!firstInvalidInput) firstInvalidInput = document.getElementById('customerPhone');
+      }
+
+      // التحقق من المنطقة (إجباري)
+      if (!areaVal.trim()) {
+        setFieldError('customerArea', 'areaError', 'يرجى كتابة اسم المنطقة لتحديد التوصيل.');
+        hasError = true;
+        if (!firstInvalidInput) firstInvalidInput = document.getElementById('customerArea');
+      }
+
+      // التحقق من أقرب نقطة دالة (إجباري)
+      if (!landmarkVal.trim()) {
+        setFieldError('customerLandmark', 'landmarkError', 'يرجى كتابة أقرب نقطة دالة لتسهيل وصول التوصيل.');
+        hasError = true;
+        if (!firstInvalidInput) firstInvalidInput = document.getElementById('customerLandmark');
+      }
+
+      if (hasError) {
+        if (generalAlert) {
+          generalAlert.textContent = 'يرجى إكمال الحقول المطلوبة (رقم الهاتف، المنطقة، أقرب نقطة دالة) لإرسال الطلب.';
+          generalAlert.classList.remove('hidden');
+        }
+        if (firstInvalidInput) firstInvalidInput.focus();
+        return;
+      }
+
+      const messageText = buildWhatsappMessage({
+        name: nameVal,
+        phone: phoneVal,
+        area: areaVal,
+        landmark: landmarkVal,
+        notes: notesVal
+      });
+
+      const whatsappUrl = `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+
+      try {
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        showToast('تم تجهيز رسالتك وفتح واتساب لتثبيت الطلب', '💬');
+      } catch (err) {
+        window.location.href = whatsappUrl;
+      }
+    }
+
+    // =========================================================================
+    // نافذة معاينة صيغة رسالة الواتساب
+    // =========================================================================
+
+    function openMessagePreviewModal() {
+      const { detailedItems } = getCartSummary();
+      const sampleData =
+        detailedItems.length > 0
+          ? {
+              name: document.getElementById('customerName')?.value || 'زبون كبسة تايم',
+              phone: document.getElementById('customerPhone')?.value || '07801234567',
+              area: document.getElementById('customerArea')?.value || 'حي العسكري',
+              landmark: document.getElementById('customerLandmark')?.value || 'قرب جامع الحي',
+              notes: document.getElementById('customerNotes')?.value || 'بدون بصل'
+            }
+          : {
+              name: 'علي حسن',
+              phone: '07801234567',
+              area: 'المركز / حي العسكري',
+              landmark: 'قرب صيدلية الشفاء',
+              notes: 'حار قليلًا'
+            };
+
+      const previewEl = document.getElementById('whatsappPreviewText');
+      if (previewEl) {
+        previewEl.textContent = buildWhatsappMessage(sampleData);
+      }
+
+      const modal = document.getElementById('previewModalOverlay');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeMessagePreviewModal() {
+      const modal = document.getElementById('previewModalOverlay');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyPreviewMessage() {
+      const previewEl = document.getElementById('whatsappPreviewText');
+      const btn = document.getElementById('copyPreviewBtn');
+      if (!previewEl) return;
+
+      const text = previewEl.textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'absolute';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const original = btn.textContent;
+          btn.textContent = 'تم النسخ ✓';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1600);
+        }
+        showToast('تم نسخ نص الرسالة');
+      } catch (e) {
+        showToast('تعذر النسخ تلقائيًا', '⚠️');
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    // إغلاق النوافذ بمفتاح Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCartDrawer();
+        closeMessagePreviewModal();
+      }
+    });
+
+    // تهيئة الصفحة عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryTabs();
+      syncAllUI();
+    });
+  </script>
+</body>
+</html>
