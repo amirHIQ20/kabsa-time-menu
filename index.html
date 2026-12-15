@@ -411,7 +411,7 @@
       </div>
       <div class="p-4 space-y-3">
         <p class="text-xs text-slate-600">
-          هذا هو شكل الرسالة التي ستصل إلى واتساب التوصيل (<span dir="ltr" class="font-mono font-bold text-brand">+9647806608821</span>) عند إرسال الطلب:
+          هذا هو شكل الرسالة التي ستصل إلى واتساب التوصيل (<span id="previewPhoneDisplay" dir="ltr" class="font-mono font-bold text-brand">+9647806608821</span>) عند إرسال الطلب:
         </p>
         <pre id="whatsappPreviewText" class="bg-[#EFEAE2] text-slate-900 rounded-xl p-3.5 text-xs leading-relaxed whitespace-pre-wrap font-cairo border border-slate-200 max-h-72 overflow-y-auto"></pre>
         <div class="flex items-center justify-end gap-2 pt-1">
@@ -450,7 +450,7 @@
     const RESTAURANT_CONFIG = {
       name: 'كبسة تايم',
       tagline: 'أكل يحبه قلبك',
-      whatsappNumber: '9647890002334',
+      whatsappNumber: '9647806608821',
       hours: 'من 10:00 ص إلى 12:00 ص',
       deliveryNote: 'التوصيل: يُحدد حسب المنطقة',
       paymentMethod: 'الدفع: عند الاستلام'
@@ -489,11 +489,10 @@
         category: 'العروض',
         name: 'عرض الشتاء',
         price: 10000,
-        oldPrice: 14000,
+        oldPrice: 13000,
         badge: 'عرض مميز',
         includes: [
-          '1 × كبسة دجاج إكسبريس',
-          '2 × لفة مندويش',
+          '2 × كبسة دجاج إكسبريس',
           '2 × ببسي'
         ],
         visualType: 'winter-offer'
@@ -1300,6 +1299,10 @@
 
     function openMessagePreviewModal() {
       const { detailedItems } = getCartSummary();
+      const phoneDisplayEl = document.getElementById('previewPhoneDisplay');
+      if (phoneDisplayEl) {
+        phoneDisplayEl.textContent = `+${RESTAURANT_CONFIG.whatsappNumber}`;
+      }
       const sampleData =
         detailedItems.length > 0
           ? {
